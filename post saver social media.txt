@@ -1,0 +1,80 @@
+---social media post saver---
+
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+
+    string username;
+    string posts[100]; 
+    int postCount = 0;
+    int choice;
+
+    cout << "------ Simple Social Media Post Saver ------" << endl;
+    cout << "Enter your Username: ";
+    getline(cin, username);
+
+    do {
+        cout << "\nWelcome " << username << "!" << endl;
+        cout << "1. Add New Post\n";
+        cout << "2. View All Posts\n";
+        cout << "3. Search Post\n";
+        cout << "4. Total Posts Count\n";
+        cout << "5. Exit\n";
+        cout << "Choose option: ";
+        cin >> choice;
+        cin.ignore();
+
+        if(choice == 1) {
+            cout << "Write your post: ";
+            getline(cin, posts[postCount]);
+            postCount++;
+            cout << "Post Saved Successfully!" << endl;
+        }
+
+        else if(choice == 2) {
+            cout << "--- Saved Posts ---" << endl;
+            if(postCount == 0) {
+                cout << "No posts found." << endl;
+            } else {
+                for(int i=0; i<postCount; i++) {
+                    cout << i+1 << ". " << posts[i] << endl;
+                }
+            }
+        }
+
+        else if(choice == 3) {
+            string word;
+            bool found = false;
+            cout << "Enter word to search: ";
+            getline(cin, word);
+
+            for(int i=0; i<postCount; i++) {
+                if(posts[i].find(word) != string::npos) {
+                    cout << "Found in Post " << i+1 << ": " << posts[i] << endl;
+                    found = true;
+                }
+            }
+            if(!found) {
+                cout << "No post contains this word." << endl;
+            }
+        }
+
+        else if(choice == 4) {
+            cout << "Total Saved Posts: " << postCount << endl;
+        }
+
+        else if(choice == 5) {
+            cout << "Exiting... Thank you!" << endl;
+        }
+
+        else {
+            cout << "Invalid option! Try again." << endl;
+        }
+
+    } while(choice != 5);
+
+    return 0;
+}
